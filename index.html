@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="RS64 - Progetti Maker, Libri, Musica e creatività di Roberto Seghini.">
 <title>RS64 | Portale ufficiale</title>
+
 <style>
 * { box-sizing: border-box; }
 
@@ -13,46 +13,53 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #10141b;
-    color: #ffffff;
+    color: white;
 }
 
 header {
     text-align: center;
-    padding: 55px 20px 35px;
-    background: linear-gradient(135deg, #10141b, #273549);
+    padding: 45px 20px;
+    background: linear-gradient(135deg,#10141b,#273549);
 }
 
 .logo {
-    font-size: 80px;
-    font-weight: bold;
-    font-style: italic;
-    letter-spacing: -4px;
+    width: 480px;
+    max-width: 100%;
+    aspect-ratio: 5.6;
+    overflow: hidden;
+    margin: auto;
+    border-radius: 15px;
 }
 
-header h1 {
-    font-size: 24px;
-    font-weight: normal;
+.logo img {
+    width: 109.375%;
+    max-width: none;
+    display: block;
+    transform: translate(-4.1%,-4.3%);
 }
 
-header p {
-    color: #bdc7d4;
-}
+h1 { font-size: 24px; }
+header p { color: #b6c8de; }
 
 nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 12px;
     padding: 20px;
 }
 
 nav a {
-    padding: 13px 25px;
+    padding: 14px 22px;
     border-radius: 8px;
     color: white;
     text-decoration: none;
     font-weight: bold;
 }
+
+.progetti { background: #1954a6; }
+.libri { background: #17665e; }
+.musica { background: #71349d; }
 
 main {
     max-width: 1200px;
@@ -60,53 +67,57 @@ main {
     padding: 20px;
 }
 
+#ricerca {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 25px;
+    background: #202b39;
+    color: white;
+    border: 1px solid #49566a;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
 section {
-    margin-bottom: 35px;
-    background: #1d2530;
+    background: #1c2530;
     border-radius: 12px;
+    margin-bottom: 30px;
     overflow: hidden;
 }
 
-section h2 {
+h2 {
     margin: 0;
     padding: 20px;
-    font-size: 24px;
+    font-size: 21px;
 }
-
-.progetti { background: #1554ab; }
-.libri { background: #176b60; }
-.musica { background: #7435a5; }
 
 .contenuti {
+    padding: 18px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    padding: 20px;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr));
+    gap: 12px;
 }
 
-article {
-    background: #2a3442;
-    border-radius: 10px;
-    padding: 25px;
-}
-
-article h3 {
-    margin-top: 0;
-    font-size: 22px;
-}
-
-article p {
-    color: #d0d7e1;
-    line-height: 1.6;
-}
-
-.stato {
-    display: inline-block;
-    background: #39485b;
+.voce {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    background: #283241;
+    border-radius: 8px;
+    text-decoration: none;
     color: white;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 13px;
+    font-weight: bold;
+}
+
+.voce:hover, .voce:focus-visible {
+    background: #40536b;
+}
+
+.messaggio {
+    color: #aab7c8;
+    padding: 10px;
 }
 
 footer {
@@ -121,9 +132,9 @@ footer {
 <body>
 
 <header>
- <div style="width:480px;max-width:100%;aspect-ratio:5.6;overflow:hidden;margin:auto;border-radius:15px;">
-    <img src="RS64_Fusione.png" alt="Logo RS64" style="width:109.375%;max-width:none;display:block;transform:translate(-4.1%,-4.3%);">
-</div>
+    <div class="logo">
+        <img src="RS64_Fusione.png" alt="Logo RS64">
+    </div>
     <h1>Dall'idea alla realizzazione</h1>
     <p>Il mondo creativo di Roberto Seghini</p>
     <p>Elettronica · Tecnologia · Libri · Musica</p>
@@ -137,76 +148,159 @@ footer {
 
 <main>
 
-<section id="progetti">
-    <h2 class="progetti">PROGETTI MAKER</h2>
+    <input id="ricerca" type="search"
+           aria-label="Cerca un contenuto"
+           placeholder="Cerca un progetto, libro o canzone...">
 
-    <div class="contenuti">
-       <article>
-    <h3>Jukebox 40 RS64 Grande</h3>
+    <p id="stato" role="status">Caricamento catalogo...</p>
 
-    <p>Un jukebox digitale da parete, progettato
-    e realizzato unendo elettronica, informatica,
-    comandi capacitivi e passione per la musica.</p>
+    <section id="progetti">
+        <h2 class="progetti">
+            PROGETTI MAKER (<span id="num-progetti">0</span>)
+        </h2>
+        <div class="contenuti" id="lista-progetti"></div>
+    </section>
 
-    <a href="progetti-jukebox40.html"
-       class="stato"
-       style="background:#1954a6;color:white;text-decoration:none;">
-       Scopri il progetto →
-    </a>
-</article>
-    </div>
-</section>
+    <section id="libri">
+        <h2 class="libri">
+            LIBRI (<span id="num-libri">0</span>)
+        </h2>
+        <div class="contenuti" id="lista-libri"></div>
+    </section>
 
-<section id="libri">
-    <h2 class="libri">LIBRI</h2>
-
-    <div class="contenuti">
-        <article>
-            <h3>L'uomo oltre i limiti</h3>
-            <p>Un viaggio attraverso le grandi esplorazioni,
-            le scoperte scientifiche e le conquiste
-            dell'ingegno umano.</p>
-            <span class="stato">Prossimamente su YouTube</span>
-        </article>
-
-        <article>
-            <h3>Roma 80 d.C.</h3>
-            <p>Un viaggio nella Roma antica attraverso
-            la vita, le vicende e le emozioni dei suoi
-            protagonisti.</p>
-            <span class="stato">Prossimamente su YouTube</span>
-        </article>
-    </div>
-</section>
-
-<section id="musica">
-    <h2 class="musica">MUSICA</h2>
-
-    <div class="contenuti">
-        <article>
-            <h3>La mia V-Strom blu</h3>
-            <p>Una canzone dedicata ai viaggi in moto,
-            ai ricordi e al sentimento di libertà.</p>
-            <span class="stato">Prossimamente su YouTube</span>
-        </article>
-
-        <article>
-            <h3>Orazio - La vita cambia</h3>
-            <p>Una canzone ispirata al romanzo fotografico
-            Orazio e al percorso di trasformazione
-            del suo protagonista.</p>
-            <span class="stato">Prossimamente su YouTube</span>
-        </article>
-    </div>
-</section>
+    <section id="musica">
+        <h2 class="musica">
+            MUSICA (<span id="num-musica">0</span>)
+        </h2>
+        <div class="contenuti" id="lista-musica"></div>
+    </section>
 
 </main>
 
 <footer>
     <strong>RS64 - Roberto Seghini</strong>
     <p>Creatività, passione e tecnologia.</p>
-    <p>&copy; 2026 RS64</p>
+    <p>© 2026 RS64</p>
 </footer>
+
+<script>
+const API =
+    "https://api.github.com/repos/roberto64rm/RS64/git/trees/main";
+
+const categorie = ["progetti", "libri", "musica"];
+let catalogo = [];
+
+function titolo(nome, categoria) {
+    return nome
+        .slice(categoria.length + 1)
+        .replace(/\.html$/i, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/([a-z])(\d)/gi, "$1 $2")
+        .replace(/\b\p{L}/gu, lettera => lettera.toUpperCase());
+}
+
+function mostra() {
+    const filtro = document.getElementById("ricerca")
+        .value.toLocaleLowerCase("it").trim();
+
+    for (const categoria of categorie) {
+        const lista = document.getElementById("lista-" + categoria);
+
+        const elementi = catalogo.filter(e =>
+            e.categoria === categoria &&
+            e.titolo.toLocaleLowerCase("it").includes(filtro)
+        );
+
+        lista.replaceChildren();
+
+        document.getElementById("num-" + categoria)
+            .textContent = elementi.length;
+
+        if (!elementi.length) {
+            const msg = document.createElement("p");
+            msg.className = "messaggio";
+            msg.textContent = filtro
+                ? "Nessun risultato."
+                : "Nessun contenuto pubblicato.";
+            lista.appendChild(msg);
+        }
+
+        for (const elemento of elementi) {
+            const link = document.createElement("a");
+            link.className = "voce";
+            link.href = encodeURIComponent(elemento.file);
+
+            const nome = document.createElement("span");
+            nome.textContent = elemento.titolo;
+
+            const freccia = document.createElement("span");
+            freccia.textContent = "→";
+
+            link.append(nome, freccia);
+            lista.appendChild(link);
+        }
+    }
+}
+
+async function caricaCatalogo() {
+    const stato = document.getElementById("stato");
+
+    try {
+        const risposta = await fetch(API, {
+            cache: "no-cache"
+        });
+
+        if (!risposta.ok) {
+            throw new Error("HTTP " + risposta.status);
+        }
+
+        const dati = await risposta.json();
+
+        if (dati.truncated || !Array.isArray(dati.tree)) {
+            throw new Error("Catalogo incompleto");
+        }
+
+        catalogo = [];
+
+        for (const file of dati.tree) {
+            if (file.type !== "blob") continue;
+
+            const categoria = categorie.find(c =>
+                file.path.startsWith(c + "-") &&
+                file.path.toLowerCase().endsWith(".html")
+            );
+
+            if (!categoria) continue;
+
+            catalogo.push({
+                categoria: categoria,
+                file: file.path,
+                titolo: titolo(file.path, categoria)
+            });
+        }
+
+        catalogo.sort((a, b) =>
+            a.titolo.localeCompare(b.titolo, "it", {
+                numeric: true
+            })
+        );
+
+        mostra();
+
+        stato.textContent =
+            catalogo.length + " contenuti pubblicati";
+
+    } catch (errore) {
+        stato.textContent =
+            "Catalogo temporaneamente non disponibile. Riprova più tardi.";
+    }
+}
+
+document.getElementById("ricerca")
+    .addEventListener("input", mostra);
+
+caricaCatalogo();
+</script>
 
 </body>
 </html>
